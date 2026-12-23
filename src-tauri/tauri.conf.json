@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Floyymovilator",
+  "productName": "Floyymovilator Gaming Edition",
   "version": "4.1.0",
   "identifier": "com.floyy.movilator",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Floyymovilator",
+        "title": "Floyymovilator Gaming Edition",
         "width": 1200,
         "height": 890,
         "visible": false,

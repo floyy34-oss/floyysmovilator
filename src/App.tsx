@@ -14,6 +14,7 @@ import ThemedModal from "./components/ThemedModal";
 import { useScrcpy } from "./hooks/useScrcpy";
 import { getVersion } from '@tauri-apps/api/app';
 import { useI18n } from "./i18n";
+import floyyCharacter from "./assets/floyymovilator-character.webp";
 
 function App() {
   const { t } = useI18n();
@@ -312,6 +313,7 @@ function App() {
             to { opacity: 1; transform: translateY(0); }
           }
         `}</style>
+        <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true" style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.66), rgba(0,0,0,.78)), url(${floyyCharacter})`, backgroundSize: "cover", backgroundPosition: "center 28%", opacity: 0.42 }}></div>
         <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none z-0"></div>
         <div className="fixed top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/30 via-transparent to-transparent pointer-events-none z-0"></div>
 

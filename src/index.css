@@ -299,3 +299,169 @@ button:hover:not(:disabled), [role="button"]:hover {
   box-shadow: 0 12px 36px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.025);
 }
 ::selection { background: rgba(0, 229, 255, .28); color: #fff; }
+
+
+
+/* =========================================================
+   FLOYYMOVILATOR // RADICAL MONOCHROME REDESIGN
+   Editorial / gothic gaming dashboard
+   ========================================================= */
+:root {
+  --primary: #f4f4f5;
+  --text-on-primary: #09090b;
+  --bg-base: #050505;
+  --text-base: #f4f4f5;
+  --text-muted: #b4b4b8;
+  --text-subtle: #85858b;
+  --bg-surface: rgba(13,13,15,.94);
+  --bg-elevated: #111113;
+  --bg-input: #080809;
+  --border-base: #343438;
+  --border-subtle: #252529;
+  --glass-bg: rgba(10,10,12,.84);
+  --glass-border: rgba(255,255,255,.13);
+  --scrollbar-track: #080809;
+  --scrollbar-thumb: #55555b;
+  --scrollbar-thumb-hover: #eeeeef;
+  color-scheme: dark;
+}
+
+html, body, #root {
+  min-height: 100%;
+  background: #050505 !important;
+}
+body {
+  background-image:
+    radial-gradient(ellipse at 50% -20%, rgba(255,255,255,.13), transparent 48%),
+    linear-gradient(135deg, #050505 0%, #101013 48%, #050505 100%) !important;
+  background-attachment: fixed;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .12;
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.11) 4px);
+  mix-blend-mode: screen;
+}
+::selection { background: #f4f4f5 !important; color: #050505 !important; }
+
+/* Header becomes a framed masthead */
+header {
+  position: relative;
+  margin: 14px 22px 0 !important;
+  padding: 18px 24px !important;
+  min-height: 100px;
+  background: linear-gradient(110deg, rgba(255,255,255,.09), rgba(255,255,255,.015) 48%, rgba(255,255,255,.07)) !important;
+  border: 1px solid rgba(255,255,255,.22);
+  border-left: 5px solid #f4f4f5;
+  box-shadow: 0 18px 55px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.12);
+  backdrop-filter: blur(22px);
+}
+header h1 {
+  letter-spacing: .16em !important;
+  font-style: normal !important;
+  text-shadow: 0 0 28px rgba(255,255,255,.18);
+}
+header img {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 2px !important;
+  filter: grayscale(1) contrast(1.2);
+  border: 1px solid rgba(255,255,255,.65) !important;
+}
+header button { transition: all .2s ease !important; }
+header button:hover { filter: brightness(1.25); }
+
+/* Main workspace: strong editorial spacing */
+main, .relative.z-10 > div.flex-1 {
+  isolation: isolate;
+}
+.relative.z-10 > div.flex-1 > div.grid {
+  gap: 18px !important;
+  padding: 22px 22px 30px !important;
+  align-items: start;
+}
+.relative.z-10 > div.flex-1 > div.grid > div {
+  min-width: 0;
+}
+
+/* Replace soft glass cards with sharp, high-contrast panels */
+.glass {
+  background: linear-gradient(145deg, rgba(22,22,25,.96), rgba(7,7,9,.96)) !important;
+  border: 1px solid rgba(255,255,255,.17) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 14px 38px rgba(0,0,0,.36), inset 0 1px rgba(255,255,255,.055);
+  backdrop-filter: blur(18px) !important;
+}
+.glass h2, .glass h3 {
+  letter-spacing: .18em !important;
+}
+.glass button {
+  border-radius: 3px !important;
+}
+.glass input, .glass select, .glass textarea {
+  border-radius: 3px !important;
+}
+.glass .rounded-xl, .glass .rounded-lg, .glass .rounded-md {
+  border-radius: 3px !important;
+}
+
+/* Stark monochrome controls */
+.bg-primary, .bg-primary\/20, .bg-primary\/10 {
+  background-color: #f4f4f5 !important;
+}
+.text-primary, .hover\:text-primary:hover {
+  color: #ffffff !important;
+}
+.border-primary, .hover\:border-primary:hover {
+  border-color: rgba(255,255,255,.8) !important;
+}
+button.bg-primary, .bg-primary.text-on-primary {
+  background: #f4f4f5 !important;
+  color: #050505 !important;
+  font-weight: 900 !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+button:hover {
+  transform: translateY(-1px);
+}
+button:active { transform: translateY(0) scale(.985); }
+
+/* The reference portrait stays atmospheric, not obstructive */
+.fixed.inset-0.pointer-events-none.z-0[aria-hidden="true"] {
+  opacity: .20 !important;
+  filter: grayscale(1) contrast(1.12);
+  background-position: center 22% !important;
+}
+.fixed.inset-0.bg-\\[url\\(\\'https\\:\\/\\/grainy-gradients\\.vercel\\.app\\/noise\\.svg\\'\\)\\] {
+  opacity: .08 !important;
+}
+
+/* Inputs and sliders */
+input:not([type="range"]), textarea, select {
+  background: rgba(0,0,0,.72) !important;
+  border: 1px solid #414146 !important;
+  color: #f4f4f5 !important;
+}
+input:focus, textarea:focus, select:focus {
+  outline: 1px solid rgba(255,255,255,.65) !important;
+  border-color: #f4f4f5 !important;
+}
+input[type="range"] { accent-color: #f4f4f5 !important; }
+
+/* Scrollbars, footer and responsive behavior */
+::-webkit-scrollbar-thumb { border-radius: 0 !important; }
+footer {
+  border-top: 1px solid rgba(255,255,255,.16) !important;
+  background: rgba(0,0,0,.42);
+  letter-spacing: .12em;
+}
+@media (max-width: 900px) {
+  header { margin: 8px 8px 0 !important; padding: 14px !important; }
+  .relative.z-10 > div.flex-1 > div.grid { padding: 12px !important; gap: 12px !important; }
+}

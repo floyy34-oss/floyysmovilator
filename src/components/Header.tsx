@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, FolderOpen, RefreshCcw, Palette, HelpCircle, X, ExternalLink, Languages, ChevronDown, Sun, Moon, Monitor } from 'lucide-react';
 import { SUPPORTED_LOCALES, useI18n, type Locale } from '../i18n';
+import floyyCharacter from '../assets/floyymovilator-character.webp';
 
 interface HeaderProps {
     onThemeChange: (theme: string) => void;
@@ -167,7 +168,8 @@ export default function Header({ onThemeChange, currentTheme, colorMode, onColor
 
             {/* Branding - Center */}
             <div className="flex-1 flex flex-col items-center justify-center text-center">
-                <div className="flex items-baseline gap-2">
+                <div className="flex items-center gap-2">
+                    <img src={floyyCharacter} alt="Floyymovilator" className="w-9 h-9 rounded-lg object-cover object-center border border-zinc-600 shadow-lg" />
                     <h1 className="text-2xl md:text-3xl font-black tracking-tighter text-white uppercase italic">
                         FLOYY<span className="text-primary not-italic">MOVILATOR</span>
                     </h1>
